@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Grade Calculator</title>
+   
+</head>
+<body>
+
+    <div class="container">
+        <h2>Grade Calculator</h2>
+
+        <input id="scoreInput" type="number" placeholder="Enter score (0–100)">
+
+        <div>
+            <br><button onclick="calculateGrade()">Calculate Grade</button><br>
+            <br><button onclick="resetCalculator()">Reset</button>
+        </div>
+
+        <div id="result"></div>
+    </div>
+
+<script>
+function calculateGrade() {
+    let score = document.getElementById("scoreInput").value;
+    let resultDiv = document.getElementById("result");
+
+    // Remove previous color classes
+    resultDiv.className = "";
+
+    // Input validation
+    if (score === "" || isNaN(score)) {
+        resultDiv.textContent = "Please enter a valid number.";
+        resultDiv.style.opacity = 1;
+        return;
+    }
+    if (score < 0 || score > 100) {
+        resultDiv.textContent = "Score must be between 0 and 100.";
+        resultDiv.style.opacity = 1;
+        return;
+    }
+
+    score = Number(score);
+    let grade = "";
+    let message = "";
+
+    // Conditional grading logic
+    if (score >= 85) {
+        grade = "A";
+        message = "Excellent performance!";
+    } else if (score >= 75) {
+        grade = "B";
+        message = "Good job—keep it up!";
+    } else if (score >= 65) {
+        grade = "C";
+        message = "Decent effort.";
+    } else if (score >= 50) {
+        grade = "D";
+        message = "You need to improve.";
+    } else {
+        grade = "F";
+        message = "You need to review the material more thoroughly.";
+    }
+
+    // Apply color coding
+    resultDiv.classList.add(grade);
+
+    // Display result with fade-in
+    resultDiv.innerHTML = `Grade: ${grade}<br>${score}%<br><small>${message}</small>`;
+    resultDiv.style.opacity = 1;
+}
+
+function resetCalculator() {
+    document.getElementById("scoreInput").value = "";
+    let resultDiv = document.getElementById("result");
+    resultDiv.textContent = "";
+    resultDiv.className = "";
+    resultDiv.style.opacity = 0;
+}
+</script>
+
+</body>
+</html>
